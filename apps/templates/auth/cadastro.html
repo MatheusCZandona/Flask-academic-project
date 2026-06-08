@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Cadastro</title>
+{% endblock %}
+
+{% block body %}
+
+<div class="cadastro-container">
+
+    <h1>Cadastro</h1>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <div>
+
+            {{ form.tipo_usuario.label }}
+
+            {{ form.tipo_usuario() }}
+
+        </div>
+
+        <div>
+
+            {{ form.identificador.label }}
+
+            {{ form.identificador(
+                placeholder='Digite seu CPF ou matricula'
+            ) }}
+
+        </div>
+
+        <div>
+
+            {{ form.username.label }}
+
+            {{ form.username(
+                placeholder='Digite seu usuario'
+            ) }}
+
+        </div> 
+        <div>
+
+            {{ form.senha.label }}
+
+            {{ form.senha(
+                placeholder='Digite sua senha'
+            ) }}
+
+        </div>
+
+        <div>
+
+            {{ form.confirmar_senha.label }}
+
+            {{ form.confirmar_senha(
+                placeholder='Confirme sua senha'
+            ) }}
+
+        </div>
+
+        <div>
+
+            {{ form.submit() }}
+
+        </div>
+
+    </form>
+
+    <p>
+        Já possui conta?
+    </p>
+
+    <a href="{{ url_for('auth.login') }}">
+        Fazer login
+    </a>
+
+</div>
+
+{% endblock %}
